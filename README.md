@@ -3,6 +3,7 @@
 **Aurora Launcher** — неофициальный форк [Freesm Launcher 2.3.2](https://github.com/FreesmTeam/FreesmLauncher) с темой **Aurora UI**, нижней панелью инстансов и отключёнными новостями сторонних проектов. Распространяется по [GPL-3.0](LICENSE).
 
 Сайт: **https://aurora-launcher.pages.dev/**
+Репозиторий: **https://github.com/pingvinoks/AuroraLauncher**
 
 ## Возможности
 
