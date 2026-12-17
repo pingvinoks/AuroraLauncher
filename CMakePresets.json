@@ -141,6 +141,16 @@
       "configurePreset": "macos_universal"
     },
     {
+      "name": "macos_x64",
+      "displayName": "macOS (Intel x86_64)",
+      "configurePreset": "macos_x64"
+    },
+    {
+      "name": "macos_arm64",
+      "displayName": "macOS (Apple Silicon arm64)",
+      "configurePreset": "macos_arm64"
+    },
+    {
       "name": "windows_mingw",
       "displayName": "Windows (MinGW)",
       "condition": {
