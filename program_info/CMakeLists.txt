@@ -12,7 +12,7 @@ set(Launcher_CommonName "AuroraLauncher")
 set(Launcher_DisplayName "Aurora Launcher")
 set(Launcher_AppID "org.auroralauncher.AuroraLauncher")
 set(Launcher_Domain "auroralauncher.org")
-set(Launcher_Git "https://github.com/FreesmTeam/FreesmLauncher")
+set(Launcher_Git "https://github.com/pingvinoks/AuroraLauncher")
 
 set(Launcher_Name "${Launcher_CommonName}" PARENT_SCOPE)
 set(Launcher_DisplayName "${Launcher_DisplayName}" PARENT_SCOPE)
@@ -40,7 +40,7 @@ set(Launcher_Branding_ICO "program_info/${Launcher_APP_BINARY_NAME}.ico")
 set(Launcher_Branding_ICO "${Launcher_Branding_ICO}" PARENT_SCOPE)
 set(Launcher_Branding_WindowsRC "program_info/${Launcher_APP_BINARY_NAME}.rc" PARENT_SCOPE)
 set(Launcher_Branding_LogoQRC "program_info/${Launcher_APP_BINARY_NAME}.qrc" PARENT_SCOPE)
-set(Launcher_Authors "Freesm Launcher, Prism Launcher & MultiMC Contributors")
+set(Launcher_Authors "Aurora Launcher Contributors")
 
 set(Launcher_Portable_File "program_info/portable.txt" PARENT_SCOPE)
 

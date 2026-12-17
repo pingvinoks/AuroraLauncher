@@ -1398,6 +1398,14 @@ void Application::setupWizardFinished(int status)
 void Application::performMainStartupAction()
 {
     m_status = Application::Initialized;
+
+    // Aurora: optionally auto-launch the last instance that was launched.
+    m_settings->getOrRegisterSetting("AuroraAutoLaunchLastInstance", false);
+    m_settings->getOrRegisterSetting("AuroraLastLaunchedInstance", QString());
+    if (m_instanceIdToLaunch.isEmpty() && m_settings->get("AuroraAutoLaunchLastInstance").toBool()) {
+        m_instanceIdToLaunch = m_settings->get("AuroraLastLaunchedInstance").toString();
+    }
+
     if (!m_instanceIdToLaunch.isEmpty()) {
         auto inst = instances()->getInstanceById(m_instanceIdToLaunch);
         if (inst) {
@@ -1601,6 +1609,8 @@ bool Application::launch(BaseInstance* instance,
     if (m_updateRunning) {
         qDebug() << "Cannot launch instances while an update is running. Please try again when updates are completed.";
     } else if (instance->canLaunch()) {
+        // Aurora: remember this instance for the optional auto-launch feature.
+        m_settings->set("AuroraLastLaunchedInstance", instance->id());
         QMutexLocker locker(&m_instanceExtrasMutex);
         auto& extras = m_instanceExtras[instance->id()];
         auto window = extras.window;

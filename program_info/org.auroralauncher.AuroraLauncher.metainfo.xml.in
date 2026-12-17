@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop">
+  <id>@Launcher_AppID@</id>
+  <name>Aurora Launcher</name>
+  <summary>A calm Minecraft launcher: bottom instance dock, Aurora UI theme, Ely.by login</summary>
+  <developer id="org.auroralauncher">
+    <name>Aurora Launcher Contributors</name>
+  </developer>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-only</project_license>
+  <description>
+    <p>Aurora Launcher is an unofficial fork of Freesm Launcher focused on a calm, predictable interface:</p>
+    <ul>
+      <li>Instance dock pinned to the bottom of the window with horizontal compact buttons</li>
+      <li>Aurora UI dark theme with smooth multi-step hover, pressed and focus states</li>
+      <li>No third-party news feeds</li>
+      <li>Ely.by account login with skin support</li>
+      <li>Everything else Freesm Launcher provides: modpacks, mods, instances and themes</li>
+    </ul>
+    <p>Based on Freesm Launcher, a Prism Launcher fork. Licensed under GPL-3.0.
+    Not affiliated with Freesm Team, Prism Launcher, PolyMC, MultiMC, Mojang Studios or Microsoft.</p>
+  </description>
+  <releases>
+    <release version="@Launcher_VERSION_NAME@" date="@Launcher_BUILD_TIMESTAMP@"></release>
+  </releases>
+  <url type="homepage">https://github.com/pingvinoks/AuroraLauncher</url>
+  <url type="help">https://prismlauncher.org/wiki/</url>
+  <url type="bugtracker">https://github.com/pingvinoks/AuroraLauncher/issues</url>
+  <url type="contact">https://github.com/pingvinoks/AuroraLauncher</url>
+  <url type="vcs-browser">https://github.com/pingvinoks/AuroraLauncher</url>
+  <url type="contribute">https://github.com/pingvinoks/AuroraLauncher/blob/main/docs/CONTRIBUTING.md</url>
+  <content_rating type="oars-1.1">
+    <content_attribute id="violence-fantasy">moderate</content_attribute>
+    <content_attribute id="social-chat">intense</content_attribute>
+  </content_rating>
+  <launchable type="desktop-id">@Launcher_AppID@.desktop</launchable>
+</component>

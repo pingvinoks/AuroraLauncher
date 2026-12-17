@@ -185,7 +185,7 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent), ui(new Ui::MainWi
 
         ui->instanceToolBar->setVisibilityState(QByteArray::fromBase64(instanceToolbarSetting->get().toString().toUtf8()));
 
-        ui->instanceToolBar->addContextMenuAction(ui->newsToolBar->toggleViewAction());
+        // Aurora: the news toolbar is disabled; no toggle in the context menu.
         ui->instanceToolBar->addContextMenuAction(ui->instanceToolBar->toggleViewAction());
         ui->instanceToolBar->addContextMenuAction(ui->actionToggleStatusBar);
         ui->instanceToolBar->addContextMenuAction(ui->actionLockToolbars);
@@ -216,9 +216,10 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent), ui(new Ui::MainWi
     // hide, disable and show stuff
     {
         ui->actionReportBug->setVisible(!BuildConfig.BUG_TRACKER_URL.isEmpty());
-        ui->actionTELEGRAM->setVisible(!BuildConfig.TELEGRAM_URL.isEmpty());
-        ui->actionDISCORD->setVisible(!BuildConfig.DISCORD_URL.isEmpty());
-        ui->actionREDDIT->setVisible(!BuildConfig.SUBREDDIT_URL.isEmpty());
+        // Aurora: upstream community links are not ours; keep them out of the menu.
+        ui->actionTELEGRAM->setVisible(false);
+        ui->actionDISCORD->setVisible(false);
+        ui->actionREDDIT->setVisible(false);
 
         ui->actionCheckUpdate->setVisible(APPLICATION->updaterEnabled());
 
@@ -246,7 +247,7 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent), ui(new Ui::MainWi
 
     // add the toolbar toggles to the view menu
     ui->viewMenu->addAction(ui->instanceToolBar->toggleViewAction());
-    ui->viewMenu->addAction(ui->newsToolBar->toggleViewAction());
+    // Aurora: news feed disabled, no toggle in the view menu.
 
     updateThemeMenu();
     updateMainToolBar();
@@ -407,9 +408,8 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent), ui(new Ui::MainWi
     // TODO: refresh accounts here?
     // auto accounts = APPLICATION->accounts();
 
-    // load the news
+    // Aurora: news feeds are disabled; never touch the network for news.
     {
-        m_newsChecker->reloadNews();
         updateNewsLabel();
     }
 
