@@ -16,8 +16,8 @@
         "Launcher_BUILD_ARTIFACT": "$penv{ARTIFACT_NAME}",
         "Launcher_BUILD_PLATFORM": "$penv{BUILD_PLATFORM}",
         "Launcher_ENABLE_JAVA_DOWNLOADER": "ON",
-"Launcher_DISABLE_WERROR": "ON",
-        "ENABLE_LTO": "ON"
+        "Launcher_DISABLE_WERROR": "ON",
+        "ENABLE_LTO": "OFF"
       }
     },
     {
@@ -57,6 +57,30 @@
         "CMAKE_TOOLCHAIN_FILE": "$penv{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake",
         "CMAKE_OSX_ARCHITECTURES": "x86_64;arm64",
         "VCPKG_TARGET_TRIPLET": "universal-osx"
+      }
+    },
+    {
+      "name": "macos_x64",
+      "displayName": "macOS (Intel x86_64)",
+      "inherits": [
+        "macos"
+      ],
+      "cacheVariables": {
+        "CMAKE_TOOLCHAIN_FILE": "$penv{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake",
+        "CMAKE_OSX_ARCHITECTURES": "x86_64",
+        "VCPKG_TARGET_TRIPLET": "x64-osx"
+      }
+    },
+    {
+      "name": "macos_arm64",
+      "displayName": "macOS (Apple Silicon arm64)",
+      "inherits": [
+        "macos"
+      ],
+      "cacheVariables": {
+        "CMAKE_TOOLCHAIN_FILE": "$penv{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake",
+        "CMAKE_OSX_ARCHITECTURES": "arm64",
+        "VCPKG_TARGET_TRIPLET": "arm64-osx"
       }
     },
     {

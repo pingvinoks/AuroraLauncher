@@ -7,7 +7,7 @@
 - Релизы: **https://github.com/pingvinoks/AuroraLauncher/releases** — сборки для всех ОС (тег `v2.3.2-aurora.1` и далее):
   - **Windows**: x64 и arm64 (MinGW-w64 и MSVC), portable-архивы и Setup .exe
   - **Linux**: x86_64 и aarch64 (AppImage + portable-архивы)
-  - **macOS**: universal-сборка (.zip и .dmg), ad-hoc подпись
+  - **macOS**: отдельные сборки Intel (x86_64) и Apple Silicon (arm64), .zip и .dmg, ad-hoc подпись, минимальная версия macOS 12
 
 ## Возможности
 

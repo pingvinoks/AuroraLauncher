@@ -50,8 +50,10 @@ jobs:
           mv AuroraLauncher-*.AppImage.zsync/AuroraLauncher-*-x86_64.AppImage.zsync AuroraLauncher-Linux-x86_64.AppImage.zsync
           mv AuroraLauncher-*.AppImage/AuroraLauncher-*-aarch64.AppImage AuroraLauncher-Linux-aarch64.AppImage
           mv AuroraLauncher-*.AppImage.zsync/AuroraLauncher-*-aarch64.AppImage.zsync AuroraLauncher-Linux-aarch64.AppImage.zsync
-          mv AuroraLauncher-macOS*/AuroraLauncher.zip AuroraLauncher-macOS-${{ env.VERSION }}.zip
-          mv AuroraLauncher-macOS*/AuroraLauncher.dmg AuroraLauncher-macOS-${{ env.VERSION }}.dmg
+          mv AuroraLauncher-macOS-x64*/AuroraLauncher.zip AuroraLauncher-macOS-x64-${{ env.VERSION }}.zip
+          mv AuroraLauncher-macOS-x64*/AuroraLauncher.dmg AuroraLauncher-macOS-x64-${{ env.VERSION }}.dmg
+          mv AuroraLauncher-macOS-arm64*/AuroraLauncher.zip AuroraLauncher-macOS-arm64-${{ env.VERSION }}.zip
+          mv AuroraLauncher-macOS-arm64*/AuroraLauncher.dmg AuroraLauncher-macOS-arm64-${{ env.VERSION }}.dmg
 
           tar --exclude='.git' -czf AuroraLauncher-${{ env.VERSION }}.tar.gz AuroraLauncher-${{ env.VERSION }}
 
@@ -121,6 +123,8 @@ jobs:
             AuroraLauncher-Windows-MSVC-${{ env.VERSION }}.zip
             AuroraLauncher-Windows-MSVC-Portable-${{ env.VERSION }}.zip
             AuroraLauncher-Windows-MSVC-Setup-${{ env.VERSION }}.exe
-            AuroraLauncher-macOS-${{ env.VERSION }}.zip
-            AuroraLauncher-macOS-${{ env.VERSION }}.dmg
+            AuroraLauncher-macOS-x64-${{ env.VERSION }}.zip
+            AuroraLauncher-macOS-x64-${{ env.VERSION }}.dmg
+            AuroraLauncher-macOS-arm64-${{ env.VERSION }}.zip
+            AuroraLauncher-macOS-arm64-${{ env.VERSION }}.dmg
             AuroraLauncher-${{ env.VERSION }}.tar.gz
