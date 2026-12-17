@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aurora Launcher — компактный лаунчер с темой Aurora UI</title>
+  <meta name="description" content="Aurora Launcher — неофициальный форк Freesm Launcher 2.3.2 с темой Aurora UI, нижней панелью инстансов и отключёнными новостями сторонних проектов.">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="aurora.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <div class="aurora-bg" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#top">
+      <img src="aurora.svg" alt="" width="34" height="34">
+      <span>Aurora <strong>Launcher</strong></span>
+    </a>
+    <nav aria-label="Основная навигация">
+      <a href="#features">Возможности</a>
+      <a href="#install">Установка</a>
+      <a href="#legal">Правовой статус</a>
+      <a class="nav-cta" href="#install">Скачать</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Неофициальный форк · GPL-3.0 · macOS</p>
+        <h1>Спокойный интерфейс.<br><span>Нижняя панель.</span> Без чужих новостей.</h1>
+        <p class="lead">
+          Aurora Launcher сохраняет привычную работу Freesm Launcher 2.3.2, но добавляет тему
+          Aurora UI, горизонтальную компактную панель инстансов и полностью отключает
+          загрузку новостных лент сторонних проектов. Поддерживается вход через Ely.by.
+        </p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#install">Скачать и настроить</a>
+          <a class="btn ghost" href="#features">Что изменено</a>
+        </div>
+        <p class="hero-note">
+          Проект не связан с Freesm Team, Prism Launcher, PolyMC, MultiMC, Mojang Studios или Microsoft.
+        </p>
+      </div>
+      <figure class="hero-visual">
+        <div class="mock" aria-hidden="true">
+          <div class="mock-title">
+            <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+            <span class="mock-name">Aurora Launcher Maple 2.3.2</span>
+          </div>
+          <div class="mock-body">
+            <div class="mock-side">
+              <div class="mock-line w80"></div>
+              <div class="mock-line w60"></div>
+              <div class="mock-line w70"></div>
+              <div class="mock-line w50"></div>
+            </div>
+            <div class="mock-grid">
+              <div class="mock-tile"></div>
+              <div class="mock-tile"></div>
+              <div class="mock-tile"></div>
+              <div class="mock-tile"></div>
+              <div class="mock-tile"></div>
+              <div class="mock-tile"></div>
+            </div>
+          </div>
+          <div class="mock-dock">
+            <span class="dock-btn accent">Запустить</span>
+            <span class="dock-btn">Настроить</span>
+            <span class="dock-btn">Переименовать</span>
+            <span class="dock-btn">Удалить</span>
+            <span class="dock-btn">Ярлык</span>
+          </div>
+        </div>
+        <figcaption>Панель инстансов закреплена снизу: компактные горизонтальные кнопки, иконка видна, новости отключены.</figcaption>
+      </figure>
+    </section>
+
+    <section id="features" class="section">
+      <div class="section-head">
+        <p class="eyebrow">Изменения</p>
+        <h2>Что именно добавлено</h2>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="card-icon">↓</div>
+          <h3>Панель внизу</h3>
+          <p>Панель инстансов фиксируется в нижней области окна через <code>QInternal::BottomDock = 3</code> и остаётся перетаскиваемой.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">↔</div>
+          <h3>Горизонтальные кнопки</h3>
+          <p>Принудительная вертикальная ориентация заменена на горизонтальную. Иконка инстанса уменьшена до 64×32 и остаётся видимой.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">✦</div>
+          <h3>Тема Aurora UI</h3>
+          <p>Тёмная палитра, акцент <code>#7C6CF2</code>, мягкие многоступенчатые состояния hover, pressed и focus для кнопок, меню, вкладок и списков.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">∅</div>
+          <h3>Новости отключены</h3>
+          <p>Лента Freesm не загружается: URL заменён на локальный закрытый адрес, кэш ленты пустой, панель новостей скрыта темой.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">◈</div>
+          <h3>Вход через Ely.by</h3>
+          <p>OAuth-клиент Ely.by сохранён корректно: вход по device code и фоновое обновление токенов работают, скины Ely подгружаются.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">◎</div>
+          <h3>Отдельная идентичность</h3>
+          <p>Свои имя, бандл-ID <code>org.auroralauncher.AuroraLauncher</code>, исполняемый файл, каталог данных и оригинальная иконка.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">⛨</div>
+          <h3>Юридическая аккуратность</h3>
+          <p>GPL-3.0, сохранённые копирайты upstream, полные исходники, NOTICE и оригинальная графика вместо чужой. Это не юридическая консультация.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="install" class="section install">
+      <div class="section-head">
+        <p class="eyebrow">Установка</p>
+        <h2>Как запустить</h2>
+      </div>
+      <ol class="steps">
+        <li>
+          <strong>Скачайте</strong>
+          <p>Возьмите сборку macOS из раздела Releases репозитория или соберите из исходников по <code>docs/BUILD.md</code>.</p>
+        </li>
+        <li>
+          <strong>Перенесите в Applications</strong>
+          <p>Поместите <code>Aurora Launcher.app</code> в <code>/Applications</code> и запустите. При первом запуске macOS может запросить подтверждение из-за ad-hoc подписи.</p>
+        </li>
+        <li>
+          <strong>Закрепите панель</strong>
+          <p>Запустите <code>use_aurora_panel.command</code> из каталога данных: он выставит нижний dock и перезапустит приложение.</p>
+        </li>
+      </ol>
+      <div class="callout">
+        <p><strong>Важно:</strong> не запускайте Aurora Launcher и Freesm Launcher одновременно — они используют общие каталоги инстансов и кэша через символические ссылки.</p>
+      </div>
+    </section>
+
+    <section id="legal" class="section legal">
+      <div class="section-head">
+        <p class="eyebrow">Правовой статус</p>
+        <h2>Открыто и честно</h2>
+      </div>
+      <div class="legal-grid">
+        <article>
+          <h3>Лицензия</h3>
+          <p>Aurora Launcher распространяется по <a href="LICENSE">GNU GPL v3.0</a>. Полный модифицированный исходный код лежит в каталоге <code>src/</code> репозитория.</p>
+        </article>
+        <article>
+          <h3>Атрибуция</h3>
+          <p>Сохранены оригинальные уведомления Freesm Launcher, Prism Launcher, PolyMC и MultiMC. Подробности — в <a href="NOTICE">NOTICE</a>.</p>
+        </article>
+        <article>
+          <h3>Товарные знаки</h3>
+          <p>Minecraft — товарный знак Mojang Studios. Все товарные знаки принадлежат своим владельцам. Aurora Launcher не использует логотипы upstream; иконка и графика Aurora оригинальные.</p>
+        </article>
+        <article>
+          <h3>Нет гарантий</h3>
+          <p>Проект предоставляется «как есть», без гарантий и без юридической консультации. Проверяйте условия использования сервисов, с которыми работаете.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>© 2026 Aurora Launcher contributors. GPL-3.0.</span>
+      <span class="footer-links">
+        <a href="REPO_URL">Исходный код</a>
+        <a href="mailto:aurora-launcher@example.invalid">Контакт</a>
+      </span>
+    </div>
+    <p class="footer-disclaimer">Неофициальный форк. Не одобрен и не поддерживается Freesm Team, Prism Launcher, PolyMC, MultiMC, Mojang Studios или Microsoft.</p>
+  </footer>
+</body>
+</html>

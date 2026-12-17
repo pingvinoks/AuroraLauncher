@@ -1,0 +1,31 @@
+{
+    "name": "Aurora UI",
+    "qssFilePath": "themeStyle.css",
+    "widgets": "Fusion",
+    "colors": {
+        "WindowText": "#F5F8FF",
+        "Base": "#1D2749",
+        "AlternateBase": "#263156",
+        "Text": "#F5F8FF",
+        "ToolTipBase": "#1D2749",
+        "ToolTipText": "#F5F8FF",
+        "Button": "#D8DFF6",
+        "ButtonText": "#0A0F1F",
+        "BrightText": "#E05274",
+        "Highlight": "#6D5EE8",
+        "HighlightedText": "#F5F8FF",
+        "Link": "#9FAEFF",
+        "fadeAmount": 0.5,
+        "fadeColor": "#263156"
+    },
+
+    "logColors": {
+        "Message": "#D8DFF6",
+        "Launcher": "#B6A8FF",
+        "Debug": "#5AD9EA",
+        "Warning": "#FDDC69",
+        "Error": "#FF8BA7",
+        "Fatal": "#F06E8E",
+        "FatalHighlight": "#161E3A"
+    }
+}

@@ -1,0 +1,24 @@
+Aurora Launcher
+===============
+
+This project is an unofficial fork of Freesm Launcher 2.3.2.
+Upstream source: https://github.com/FreesmTeam/FreesmLauncher
+
+Original work copyright holders (retained verbatim):
+
+  Copyright (C) 2024-2026 Freesm Launcher Contributors
+  Copyright (C) 2022-2026 Prism Launcher Contributors
+  Copyright (C) 2021-2022 PolyMC Contributors
+  Copyright (C) 2012-2021 MultiMC Contributors
+
+Aurora UI theme, rebranding, toolbar/layout modifications and Aurora icon:
+  Copyright (C) 2026 Aurora Launcher contributors.
+
+License: GNU General Public License v3.0 (see LICENSE).
+The full modified source tree is distributed in src/.
+
+Aurora Launcher is not affiliated with, endorsed by, or connected to
+the Freesm Team, Prism Launcher, PolyMC, MultiMC, Mojang Studios or Microsoft.
+Minecraft is a trademark of Mojang Studios. All trademarks belong to their
+respective owners. No logo or artwork of the above projects is used by
+Aurora Launcher; the bundled Aurora icon is an original work.

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+    <title>Aurora Launcher</title>
+    <subtitle>No news.</subtitle>
+    <link href="http://localhost/feed" rel="self"/>
+    <updated>2026-01-01T00:00:00Z</updated>
+    <id>http://localhost/</id>
+    <author><name>Aurora Launcher</name></author>
+</feed>
