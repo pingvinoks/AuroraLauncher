@@ -1,8 +1,4 @@
-// Repository URL is filled after the GitHub repo is created.
-const AURORA_REPO_URL = "REPO_URL";
-
-if (AURORA_REPO_URL !== "REPO_URL") {
-  document.querySelectorAll('a[href="REPO_URL"]').forEach((link) => {
-    link.href = AURORA_REPO_URL;
-  });
-}
+// Aurora Launcher site.
+// TODO: when the GitHub repository is published (planned: AuroraLauncher, public),
+// point the footer "Исходный код" link at it and rebuild the Pages worker
+// with scripts/build-site-worker.py, then redeploy.
