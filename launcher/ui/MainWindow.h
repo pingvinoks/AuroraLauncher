@@ -61,6 +61,8 @@ class InstanceView;
 class KonamiCode;
 class InstanceTask;
 class LabeledToolButton;
+class BongoCatWidget;
+class QAction;
 
 namespace Ui {
 class MainWindow;
@@ -242,6 +244,10 @@ class MainWindow : public QMainWindow {
     LabeledToolButton* renameButton = nullptr;
     QToolButton* helpMenuButton = nullptr;
     KonamiCode* secretEventFilter = nullptr;
+
+    // Aurora: Bongo Cat overlay
+    BongoCatWidget* m_bongoCat = nullptr;
+    QAction* m_bongoCatAction = nullptr;
 
     std::shared_ptr<Setting> instanceToolbarSetting = nullptr;
 

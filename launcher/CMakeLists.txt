@@ -1193,6 +1193,8 @@ SET(LAUNCHER_SOURCES
     ui/widgets/JavaWizardWidget.h
     ui/widgets/LabeledToolButton.cpp
     ui/widgets/LabeledToolButton.h
+    ui/widgets/BongoCatWidget.cpp
+    ui/widgets/BongoCatWidget.h
     ui/widgets/LanguageSelectionWidget.cpp
     ui/widgets/LanguageSelectionWidget.h
     ui/widgets/LogView.cpp
@@ -1247,6 +1249,8 @@ if (APPLE)
     set(LAUNCHER_SOURCES
         ${LAUNCHER_SOURCES}
         ui/themes/ThemeManager.mm
+        ui/widgets/BongoCatGlobalMonitor.h
+        ui/widgets/BongoCatGlobalMonitor.mm
     )
 endif()
 

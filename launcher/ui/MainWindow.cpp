@@ -111,6 +111,7 @@
 #include "ui/themes/ITheme.h"
 #include "ui/themes/ThemeManager.h"
 #include "ui/widgets/LabeledToolButton.h"
+#include "ui/widgets/BongoCatWidget.h"
 
 #include "minecraft/PackProfile.h"
 #include "minecraft/VersionFile.h"
@@ -248,6 +249,29 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent), ui(new Ui::MainWi
     // add the toolbar toggles to the view menu
     ui->viewMenu->addAction(ui->instanceToolBar->toggleViewAction());
     // Aurora: news feed disabled, no toggle in the view menu.
+
+    // Aurora: Bongo Cat click-counter overlay toggle
+    {
+        APPLICATION->settings()->getOrRegisterSetting("BongoCatEnabled", false);
+        m_bongoCatAction = new QAction(tr("Bongo Cat"), this);
+        m_bongoCatAction->setCheckable(true);
+        m_bongoCatAction->setChecked(APPLICATION->settings()->get("BongoCatEnabled").toBool());
+        ui->viewMenu->addAction(m_bongoCatAction);
+        auto applyBongoCat = [this](bool on) {
+            APPLICATION->settings()->set("BongoCatEnabled", on);
+            if (on) {
+                if (!m_bongoCat) {
+                    m_bongoCat = new BongoCatWidget();
+                }
+                m_bongoCat->show();
+                m_bongoCat->raise();
+            } else if (m_bongoCat) {
+                m_bongoCat->hide();
+            }
+        };
+        connect(m_bongoCatAction, &QAction::toggled, this, applyBongoCat);
+        applyBongoCat(m_bongoCatAction->isChecked());
+    }
 
     updateThemeMenu();
     updateMainToolBar();
