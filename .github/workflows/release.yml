@@ -45,15 +45,10 @@ jobs:
         run: |
           mv ${{ github.workspace }}/AuroraLauncher-source AuroraLauncher-${{ env.VERSION }}
           mv AuroraLauncher-Linux-Qt6-Portable*/AuroraLauncher-portable.tar.gz AuroraLauncher-Linux-Qt6-Portable-${{ env.VERSION }}.tar.gz
-          mv AuroraLauncher-Linux-aarch64-Qt6-Portable*/AuroraLauncher-portable.tar.gz AuroraLauncher-Linux-aarch64-Qt6-Portable-${{ env.VERSION }}.tar.gz
           mv AuroraLauncher-*.AppImage/AuroraLauncher-*-x86_64.AppImage AuroraLauncher-Linux-x86_64.AppImage
           mv AuroraLauncher-*.AppImage.zsync/AuroraLauncher-*-x86_64.AppImage.zsync AuroraLauncher-Linux-x86_64.AppImage.zsync
-          mv AuroraLauncher-*.AppImage/AuroraLauncher-*-aarch64.AppImage AuroraLauncher-Linux-aarch64.AppImage
-          mv AuroraLauncher-*.AppImage.zsync/AuroraLauncher-*-aarch64.AppImage.zsync AuroraLauncher-Linux-aarch64.AppImage.zsync
           mv AuroraLauncher-macOS-x64*/AuroraLauncher.zip AuroraLauncher-macOS-x64-${{ env.VERSION }}.zip
           mv AuroraLauncher-macOS-x64*/AuroraLauncher.dmg AuroraLauncher-macOS-x64-${{ env.VERSION }}.dmg
-          mv AuroraLauncher-macOS-arm64*/AuroraLauncher.zip AuroraLauncher-macOS-arm64-${{ env.VERSION }}.zip
-          mv AuroraLauncher-macOS-arm64*/AuroraLauncher.dmg AuroraLauncher-macOS-arm64-${{ env.VERSION }}.dmg
 
           tar --exclude='.git' -czf AuroraLauncher-${{ env.VERSION }}.tar.gz AuroraLauncher-${{ env.VERSION }}
 
@@ -66,28 +61,6 @@ jobs:
             NAME="AuroraLauncher-Windows-MSVC"
             test -z "${LEGACY}" || NAME="${NAME}-Legacy"
             test -z "${ARM64}" || NAME="${NAME}-arm64"
-            test -z "${PORT}" || NAME="${NAME}-Portable"
-            test -z "${INST}" || mv AuroraLauncher-*.exe ../${NAME}-Setup-${{ env.VERSION }}.exe
-            test -n "${INST}" || zip -r -9 "../${NAME}-${{ env.VERSION }}.zip" *
-            cd ..
-          done
-
-          for d in AuroraLauncher-Windows-MinGW-w64*; do
-            cd "${d}" || continue
-            INST="$(echo -n ${d} | grep -o Setup || true)"
-            PORT="$(echo -n ${d} | grep -o Portable || true)"
-            NAME="AuroraLauncher-Windows-MinGW-w64"
-            test -z "${PORT}" || NAME="${NAME}-Portable"
-            test -z "${INST}" || mv AuroraLauncher-*.exe ../${NAME}-Setup-${{ env.VERSION }}.exe
-            test -n "${INST}" || zip -r -9 "../${NAME}-${{ env.VERSION }}.zip" *
-            cd ..
-          done
-
-          for d in AuroraLauncher-Windows-MinGW-arm64*; do
-            cd "${d}" || continue
-            INST="$(echo -n ${d} | grep -o Setup || true)"
-            PORT="$(echo -n ${d} | grep -o Portable || true)"
-            NAME="AuroraLauncher-Windows-MinGW-arm64"
             test -z "${PORT}" || NAME="${NAME}-Portable"
             test -z "${INST}" || mv AuroraLauncher-*.exe ../${NAME}-Setup-${{ env.VERSION }}.exe
             test -n "${INST}" || zip -r -9 "../${NAME}-${{ env.VERSION }}.zip" *
@@ -107,24 +80,10 @@ jobs:
           files: |
             AuroraLauncher-Linux-x86_64.AppImage
             AuroraLauncher-Linux-x86_64.AppImage.zsync
-            AuroraLauncher-Linux-aarch64.AppImage
-            AuroraLauncher-Linux-aarch64.AppImage.zsync
             AuroraLauncher-Linux-Qt6-Portable-${{ env.VERSION }}.tar.gz
-            AuroraLauncher-Linux-aarch64-Qt6-Portable-${{ env.VERSION }}.tar.gz
-            AuroraLauncher-Windows-MinGW-w64-${{ env.VERSION }}.zip
-            AuroraLauncher-Windows-MinGW-w64-Portable-${{ env.VERSION }}.zip
-            AuroraLauncher-Windows-MinGW-w64-Setup-${{ env.VERSION }}.exe
-            AuroraLauncher-Windows-MinGW-arm64-${{ env.VERSION }}.zip
-            AuroraLauncher-Windows-MinGW-arm64-Portable-${{ env.VERSION }}.zip
-            AuroraLauncher-Windows-MinGW-arm64-Setup-${{ env.VERSION }}.exe
-            AuroraLauncher-Windows-MSVC-arm64-${{ env.VERSION }}.zip
-            AuroraLauncher-Windows-MSVC-arm64-Portable-${{ env.VERSION }}.zip
-            AuroraLauncher-Windows-MSVC-arm64-Setup-${{ env.VERSION }}.exe
             AuroraLauncher-Windows-MSVC-${{ env.VERSION }}.zip
             AuroraLauncher-Windows-MSVC-Portable-${{ env.VERSION }}.zip
             AuroraLauncher-Windows-MSVC-Setup-${{ env.VERSION }}.exe
             AuroraLauncher-macOS-x64-${{ env.VERSION }}.zip
             AuroraLauncher-macOS-x64-${{ env.VERSION }}.dmg
-            AuroraLauncher-macOS-arm64-${{ env.VERSION }}.zip
-            AuroraLauncher-macOS-arm64-${{ env.VERSION }}.dmg
             AuroraLauncher-${{ env.VERSION }}.tar.gz
