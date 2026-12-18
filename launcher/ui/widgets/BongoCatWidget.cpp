@@ -48,7 +48,7 @@ static void BongoCatGlobalCallback(int button)
 BongoCatWidget::BongoCatWidget(QWidget* parent) : QWidget(parent)
 {
     setWindowFlags(Qt::Tool | Qt::FramelessWindowHint | Qt::WindowStaysOnTopHint);
-    setAttribute(Qt::WA_TransparentForInput, true);  // clicks pass through the overlay
+    setAttribute(Qt::WA_TransparentForMouseEvents, true);  // clicks pass through the overlay
     setAttribute(Qt::WA_ShowWithoutActivating, true);
     setFixedSize(210, 150);
 
